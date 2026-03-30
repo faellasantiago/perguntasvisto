@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário DS-160 — Visto B1/B2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132040;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --cream-mid: #ede7d8;
+    --text: #1a2540;
+    --text-muted: #6b7a99;
+    --border: #d4cbbe;
+    --error: #c0392b;
+    --success: #1a7a4a;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(10,22,40,0.10);
+    --radius: 10px;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 80% 10%, rgba(201,168,76,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 90%, rgba(10,22,40,0.08) 0%, transparent 60%);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .flag-seal {
+    width: 48px; height: 48px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.3);
+  }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .header-text p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+    font-weight: 300;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--navy-mid);
+    height: 4px;
+  }
+  .progress-bar-fill {
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: sticky;
+    top: 88px;
+  }
+  .sidebar-nav {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .sidebar-title {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    font-size: 0.80rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    border-bottom: 1px solid var(--cream-mid);
+  }
+  .nav-item:last-child { border-bottom: none; }
+  .nav-item.active {
+    background: var(--cream);
+    color: var(--navy);
+    font-weight: 600;
+    border-left-color: var(--gold);
+  }
+  .nav-item.done {
+    color: var(--success);
+  }
+  .nav-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--cream-mid);
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .nav-item.active .nav-num {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .nav-item.done .nav-num {
+    background: var(--success);
+    color: white;
+  }
+
+  /* ── FORM CARD ── */
+  .form-area {}
+
+  .section-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow: hidden;
+    display: none;
+  }
+  .section-card.active { display: block; }
+
+  .section-header {
+    background: linear-gradient(135deg, var(--navy) 60%, var(--navy-mid) 100%);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    background: rgba(201,168,76,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .section-header p {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+
+  .section-body { padding: 28px 28px 20px; }
+
+  /* ── FIELDS ── */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+  }
+  .field-full { grid-column: 1 / -1; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  label .req { color: var(--gold); margin-left: 3px; }
+
+  input[type="text"], input[type="date"], input[type="email"],
+  input[type="tel"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a99' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+    cursor: pointer;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .hint {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  /* Radio / Checkbox */
+  .radio-group, .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .radio-btn, .check-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: var(--text);
+    transition: all 0.18s;
+    background: var(--cream);
+    user-select: none;
+  }
+  .radio-btn input, .check-btn input { display: none; }
+  .radio-btn:has(input:checked), .check-btn:has(input:checked) {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .radio-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    transition: all 0.18s;
+    flex-shrink: 0;
+  }
+  .radio-btn:has(input:checked) .radio-dot {
+    border-color: var(--gold);
+    background: var(--gold);
+  }
+
+  /* ── NOTICE ── */
+  .notice {
+    background: rgba(201,168,76,0.10);
+    border: 1px solid rgba(201,168,76,0.30);
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-size: 0.80rem;
+    color: var(--navy);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .notice-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1.5px solid var(--cream-mid);
+    margin: 22px 0;
+  }
+  .subsection-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    border-top: 1px solid var(--cream-mid);
+    background: var(--cream);
+  }
+  .btn {
+    padding: 11px 28px;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(10,22,40,0.2); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* ── SUCCESS ── */
+  .success-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 56px 40px;
+    text-align: center;
+    display: none;
+  }
+  .success-card.show { display: block; }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--success), #2ecc71);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 24px;
+    box-shadow: 0 8px 24px rgba(26,122,74,0.25);
+  }
+  .success-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .success-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+  .success-ref {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: monospace;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    padding: 10px 24px;
+    border-radius: 6px;
+    margin-top: 20px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .layout { grid-template-columns: 1fr; padding: 20px 12px 48px; }
+    .sidebar { display: none; }
+    .field-grid { grid-template-columns: 1fr; }
+    .section-header { padding: 16px 18px; }
+    .section-body { padding: 18px 16px; }
+    .btn-row { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="flag-seal">🦅</div>
+    <div class="header-text">
+      <h1>DS-160 — Solicitação de Visto de Não-Imigrante</h1>
+      <p>U.S. Department of State · Versão de Preparação · B1/B2 Turismo &amp; Negócios</p>
+    </div>
+    <div class="header-badge">B1 / B2</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <div class="sidebar-title">Seções</div>
+      <div class="nav-item active" data-section="0" onclick="goTo(0)">
+        <div class="nav-num">1</div> Dados Pessoais
+      </div>
+      <div class="nav-item" data-section="1" onclick="goTo(1)">
+        <div class="nav-num">2</div> Passaporte
+      </div>
+      <div class="nav-item" data-section="2" onclick="goTo(2)">
+        <div class="nav-num">3</div> Contato &amp; Residência
+      </div>
+      <div class="nav-item" data-section="3" onclick="goTo(3)">
+        <div class="nav-num">4</div> Família
+      </div>
+      <div class="nav-item" data-section="4" onclick="goTo(4)">
+        <div class="nav-num">5</div> Viagem aos EUA
+      </div>
+      <div class="nav-item" data-section="5" onclick="goTo(5)">
+        <div class="nav-num">6</div> Contato nos EUA
+      </div>
+      <div class="nav-item" data-section="6" onclick="goTo(6)">
+        <div class="nav-num">7</div> Trabalho &amp; Educação
+      </div>
+      <div class="nav-item" data-section="7" onclick="goTo(7)">
+        <div class="nav-num">8</div> Segurança
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="form-area">
+
+    <!-- ═══ SEÇÃO 1: Dados Pessoais ═══ -->
+    <div class="section-card active" id="sec-0">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div>
+          <h2>Informações Pessoais</h2>
+          <p>Exatamente como constam no seu passaporte</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="notice">
+          <span class="notice-icon">ℹ️</span>
+          <span>Preencha todos os dados <strong>conforme seu passaporte</strong>. Use acentos e caracteres especiais quando aplicável.</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Sobrenome <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: SILVA">
+          </div>
+          <div class="field">
+            <label>Nome(s) <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: MARIA FERNANDA">
+          </div>
+          <div class="field field-full">
+            <label>Já usou outros sobrenomes / nomes? (apelido, nome de solteira, etc.)</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="outros_nomes" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="outros_nomes" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Data de Nascimento <span class="req">*</span></label>
+            <input type="date" id="dataNasc">
+          </div>
+          <div class="field">
+            <label>Sexo <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Masculino</option>
+              <option>Feminino</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Cidade de Nascimento <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: São Paulo">
+          </div>
+          <div class="field">
+            <label>Estado / Região de Nascimento</label>
+            <input type="text" placeholder="Ex: SP">
+          </div>
+          <div class="field">
+            <label>País de Nascimento <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasil</option>
+              <option>Argentina</option>
+              <option>Portugal</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>País de Nacionalidade <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasil</option>
+              <option>Portugal</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label>Possui outra nacionalidade ou já foi cidadão de outro país?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="outra_nac" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="outra_nac" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>É portador de Número de Identificação Nacional (ex: CPF)? <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: 000.000.000-00 (CPF)">
+            <span class="hint">Inclua tipo e número do documento de identidade nacional.</span>
+          </div>
+          <div class="field field-full">
+            <label>Estado Civil <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Solteiro(a)</option>
+              <option>Casado(a)</option>
+              <option>União Estável</option>
+              <option>Divorciado(a)</option>
+              <option>Separado(a)</option>
+              <option>Viúvo(a)</option>
+              <option>Outro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <span></span>
+        <button class="btn btn-primary" onclick="next(0)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SEÇÃO 2: Passaporte ═══ -->
+    <div class="section-card" id="sec-1">
+      <div class="section-header">
+        <div class="section-icon">🛂</div>
+        <div>
+          <h2>Informações do Passaporte</h2>
+          <p>Dados do passaporte que será utilizado para viajar</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field-grid">
+          <div class="field">
+            <label>Tipo de Passaporte <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Regular / Turismo</option>
+              <option>Oficial</option>
+              <option>Diplomático</option>
+              <option>Laissez-Passer da ONU</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Número do Passaporte <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: AA000000">
+          </div>
+          <div class="field">
+            <label>País Emissor <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasil</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Cidade / Estado de Emissão</label>
+            <input type="text" placeholder="Ex: Brasília - DF">
+          </div>
+          <div class="field">
+            <label>Data de Emissão <span class="req">*</span></label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label>Data de Validade <span class="req">*</span></label>
+            <input type="date">
+          </div>
+          <div class="field field-full">
+            <label>Já perdeu ou teve passaporte roubado?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="pass_perdido" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="pass_perdido" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prev(1)">← Anterior</button>
+        <button class="btn btn-primary" onclick="next(1)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SEÇÃO 3: Contato & Residência ═══ -->
+    <div class="section-card" id="sec-2">
+      <div class="section-header">
+        <div class="section-icon">🏠</div>
+        <div>
+          <h2>Contato &amp; Endereço</h2>
+          <p>Residência atual e meios de contato</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <p class="subsection-title">Endereço Residencial</p>
+        <div class="field-grid">
+          <div class="field field-full">
+            <label>Endereço (Rua, número, complemento) <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: Rua das Flores, 123, Apto 401">
+          </div>
+          <div class="field">
+            <label>Cidade <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: Brasília">
+          </div>
+          <div class="field">
+            <label>Estado / Região <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: DF">
+          </div>
+          <div class="field">
+            <label>CEP / Código Postal <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: 70000-000">
+          </div>
+          <div class="field">
+            <label>País <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasil</option>
+              <option>Outro</option>
+            </select>
+          </div>
+        </div>
+        <hr class="divider">
+        <p class="subsection-title">Telefone e E-mail</p>
+        <div class="field-grid">
+          <div class="field">
+            <label>Telefone Principal <span class="req">*</span></label>
+            <input type="tel" placeholder="Ex: +55 61 99999-9999">
+          </div>
+          <div class="field">
+            <label>Telefone Secundário</label>
+            <input type="tel" placeholder="Opcional">
+          </div>
+          <div class="field">
+            <label>Telefone no Trabalho</label>
+            <input type="tel" placeholder="Opcional">
+          </div>
+          <div class="field">
+            <label>E-mail <span class="req">*</span></label>
+            <input type="email" placeholder="seu@email.com">
+          </div>
+          <div class="field field-full">
+            <label>Redes sociais utilizadas (últimos 5 anos)</label>
+            <input type="text" placeholder="Ex: Instagram: @usuario, Twitter: @usuario">
+            <span class="hint">Informe nome da plataforma e usuário. Campo obrigatório no DS-160 oficial.</span>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prev(2)">← Anterior</button>
+        <button class="btn btn-primary" onclick="next(2)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SEÇÃO 4: Família ═══ -->
+    <div class="section-card" id="sec-3">
+      <div class="section-header">
+        <div class="section-icon">👨‍👩‍👧</div>
+        <div>
+          <h2>Informações Familiares</h2>
+          <p>Dados sobre pais, cônjuge e parentes nos EUA</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <p class="subsection-title">Pai</p>
+        <div class="field-grid">
+          <div class="field">
+            <label>Nome do Pai <span class="req">*</span></label>
+            <input type="text" placeholder="Primeiro nome">
+          </div>
+          <div class="field">
+            <label>Sobrenome do Pai <span class="req">*</span></label>
+            <input type="text" placeholder="Sobrenome">
+          </div>
+          <div class="field">
+            <label>Data de Nascimento do Pai</label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label>País de Nascimento do Pai</label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasil</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label>O pai está nos EUA?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="pai_eua" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="pai_eua" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+        </div>
+        <hr class="divider">
+        <p class="subsection-title">Mãe</p>
+        <div class="field-grid">
+          <div class="field">
+            <label>Nome da Mãe <span class="req">*</span></label>
+            <input type="text" placeholder="Primeiro nome">
+          </div>
+          <div class="field">
+            <label>Sobrenome da Mãe <span class="req">*</span></label>
+            <input type="text" placeholder="Sobrenome">
+          </div>
+          <div class="field">
+            <label>Data de Nascimento da Mãe</label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label>País de Nascimento da Mãe</label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasil</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label>A mãe está nos EUA?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="mae_eua" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="mae_eua" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+        </div>
+        <hr class="divider">
+        <p class="subsection-title">Cônjuge / Companheiro(a)</p>
+        <div class="field-grid">
+          <div class="field">
+            <label>Nome do(a) Cônjuge</label>
+            <input type="text" placeholder="Primeiro nome">
+          </div>
+          <div class="field">
+            <label>Sobrenome do(a) Cônjuge</label>
+            <input type="text" placeholder="Sobrenome">
+          </div>
+          <div class="field">
+            <label>Data de Nascimento do(a) Cônjuge</label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label>Nacionalidade do(a) Cônjuge</label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasileira</option>
+              <option>Outra</option>
+            </select>
+          </div>
+        </div>
+        <hr class="divider">
+        <p class="subsection-title">Parentes nos EUA</p>
+        <div class="field-grid">
+          <div class="field field-full">
+            <label>Tem parentes (familiares) nos Estados Unidos?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="parentes_eua" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="parentes_eua" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>Se sim, informe nome e relação</label>
+            <input type="text" placeholder="Ex: João Silva — Irmão (cidadão americano)">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prev(3)">← Anterior</button>
+        <button class="btn btn-primary" onclick="next(3)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SEÇÃO 5: Viagem ═══ -->
+    <div class="section-card" id="sec-4">
+      <div class="section-header">
+        <div class="section-icon">✈️</div>
+        <div>
+          <h2>Informações da Viagem</h2>
+          <p>Detalhes sobre sua visita aos Estados Unidos</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field-grid">
+          <div class="field field-full">
+            <label>Propósito principal da viagem <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Turismo / Lazer (B2)</option>
+              <option>Negócios / Reuniões (B1)</option>
+              <option>Turismo e Negócios (B1/B2)</option>
+              <option>Visita a amigos/familiares</option>
+              <option>Tratamento médico</option>
+              <option>Evento / Conferência</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label>Descreva o motivo específico da viagem <span class="req">*</span></label>
+            <textarea placeholder="Ex: Turismo por Nova York e Miami, visitando pontos turísticos e aproveitando as atrações culturais da cidade."></textarea>
+          </div>
+          <div class="field">
+            <label>Data prevista de chegada aos EUA <span class="req">*</span></label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label>Tempo de permanência previsto <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: 15 dias">
+          </div>
+          <div class="field field-full">
+            <label>Já possui passagem comprada?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="passagem" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="passagem" value="nao" checked><div class="radio-dot"></div>Não (previsto)</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>Endereço onde ficará hospedado(a) nos EUA <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: Hotel Marriott, 123 Times Square, Nova York, NY 10036">
+          </div>
+          <div class="field field-full">
+            <label>Quem pagará as despesas da viagem? <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="pagador" value="eu"><div class="radio-dot"></div>Eu mesmo(a)</label>
+              <label class="radio-btn"><input type="radio" name="pagador" value="empresa"><div class="radio-dot"></div>Minha empresa</label>
+              <label class="radio-btn"><input type="radio" name="pagador" value="outra"><div class="radio-dot"></div>Outra pessoa</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>Já viajou para os EUA anteriormente?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="viajou" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="viajou" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Se sim, data da última visita</label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label>Duração da última estadia</label>
+            <input type="text" placeholder="Ex: 10 dias">
+          </div>
+          <div class="field field-full">
+            <label>Já teve visto americano negado?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="negado" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="negado" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>Já foi deportado ou forçado a deixar os EUA?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="deportado" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="deportado" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>Viaja acompanhado(a)?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="acompanhado" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="acompanhado" value="nao" checked><div class="radio-dot"></div>Não (viagem solo)</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>Se sim, informe nome(s) e parentesco dos acompanhantes</label>
+            <input type="text" placeholder="Ex: Diego Silva — Cônjuge">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prev(4)">← Anterior</button>
+        <button class="btn btn-primary" onclick="next(4)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SEÇÃO 6: Contato nos EUA ═══ -->
+    <div class="section-card" id="sec-5">
+      <div class="section-header">
+        <div class="section-icon">📞</div>
+        <div>
+          <h2>Contato nos EUA</h2>
+          <p>Pessoa ou organização de referência nos Estados Unidos</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="notice">
+          <span class="notice-icon">ℹ️</span>
+          <span>Pode ser um hotel, empresa, amigo ou familiar. Se não houver contato, informe o nome do hotel onde ficará hospedado(a).</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Nome do Contato / Hotel <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: Marriott Times Square">
+          </div>
+          <div class="field">
+            <label>Relação com o solicitante <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Hotel / Acomodação</option>
+              <option>Amigo(a)</option>
+              <option>Familiar</option>
+              <option>Empresa / Parceiro de negócios</option>
+              <option>Instituição / Evento</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label>Endereço nos EUA <span class="req">*</span></label>
+            <input type="text" placeholder="Ex: 123 Times Square, New York, NY 10036">
+          </div>
+          <div class="field">
+            <label>Telefone nos EUA <span class="req">*</span></label>
+            <input type="tel" placeholder="Ex: +1 (212) 555-0100">
+          </div>
+          <div class="field">
+            <label>E-mail do contato</label>
+            <input type="email" placeholder="Opcional">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prev(5)">← Anterior</button>
+        <button class="btn btn-primary" onclick="next(5)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SEÇÃO 7: Trabalho & Educação ═══ -->
+    <div class="section-card" id="sec-6">
+      <div class="section-header">
+        <div class="section-icon">💼</div>
+        <div>
+          <h2>Trabalho &amp; Educação</h2>
+          <p>Situação profissional e histórico acadêmico</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <p class="subsection-title">Ocupação Atual</p>
+        <div class="field-grid">
+          <div class="field field-full">
+            <label>Situação de Emprego Atual <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Empregado(a) — Setor Privado</option>
+              <option>Servidor(a) Público(a)</option>
+              <option>Autônomo(a) / Empresário(a)</option>
+              <option>Estudante</option>
+              <option>Aposentado(a)</option>
+              <option>Desempregado(a)</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nome do Empregador / Empresa</label>
+            <input type="text" placeholder="Ex: Ministério de Portos e Aeroportos">
+          </div>
+          <div class="field">
+            <label>Cargo / Função</label>
+            <input type="text" placeholder="Ex: Assistente Executiva">
+          </div>
+          <div class="field">
+            <label>Telefone do Empregador</label>
+            <input type="tel" placeholder="Ex: +55 61 3000-0000">
+          </div>
+          <div class="field">
+            <label>Data de início no emprego atual</label>
+            <input type="date">
+          </div>
+          <div class="field field-full">
+            <label>Endereço do Empregador</label>
+            <input type="text" placeholder="Ex: Esplanada dos Ministérios, Brasília, DF">
+          </div>
+          <div class="field field-full">
+            <label>Descrição resumida das suas funções</label>
+            <textarea placeholder="Ex: Gestão de agenda executiva, coordenação de eventos, apoio à Secretaria Executiva."></textarea>
+          </div>
+        </div>
+        <hr class="divider">
+        <p class="subsection-title">Histórico de Empregos Anteriores</p>
+        <div class="field-grid">
+          <div class="field field-full">
+            <label>Teve outros empregos nos últimos 5 anos?</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="emp_anterior" value="sim"><div class="radio-dot"></div>Sim</label>
+              <label class="radio-btn"><input type="radio" name="emp_anterior" value="nao" checked><div class="radio-dot"></div>Não</label>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label>Se sim, informe empregador, cargo e período</label>
+            <textarea placeholder="Ex: Empresa X — Analista Administrativo — Jan 2019 a Mar 2022"></textarea>
+          </div>
+        </div>
+        <hr class="divider">
+        <p class="subsection-title">Educação</p>
+        <div class="field-grid">
+          <div class="field">
+            <label>Nível de Escolaridade <span class="req">*</span></label>
+            <select>
+              <option value="">Selecione</option>
+              <option>Ensino Médio Completo</option>
+              <option>Superior Incompleto</option>
+              <option>Superior Completo</option>
+              <option>Pós-Graduação / MBA</option>
+              <option>Mestrado</option>
+              <option>Doutorado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nome da Instituição de Ensino</label>
+            <input type="text" placeholder="Ex: Universidade de Brasília">
+          </div>
+          <div class="field">
+            <label>Cidade da Instituição</label>
+            <input type="text" placeholder="Ex: Brasília">
+          </div>
+          <div class="field">
+            <label>País da Instituição</label>
+            <select>
+              <option value="">Selecione</option>
+              <option selected>Brasil</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Curso / Área de Estudo</label>
+            <input type="text" placeholder="Ex: Administração Pública">
+          </div>
+          <div class="field">
+            <label>Ano de Conclusão</label>
+            <input type="number" placeholder="Ex: 2015" min="1960" max="2030">
+          </div>
+        </div>
+        <hr class="divider">
+        <p class="subsection-title">Idiomas</p>
+        <div class="field-grid">
+          <div class="field field-full">
+            <label>Idiomas que fala / lê / escreve</label>
+            <input type="text" placeholder="Ex: Português (nativo), Inglês (intermediário), Espanhol (básico)">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prev(6)">← Anterior</button>
+        <button class="btn btn-primary" onclick="next(6)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- ═══ SEÇÃO 8: Segurança ═══ -->
+    <div class="section-card" id="sec-7">
+      <div class="section-header">
+        <div class="section-icon">🔒</div>
+        <div>
+          <h2>Perguntas de Segurança</h2>
+          <p>Exigidas pelo governo americano — responda com total honestidade</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="notice">
+          <span class="notice-icon">⚠️</span>
+          <span>Responder <strong>falsamente</strong> a qualquer uma dessas perguntas pode resultar em negativa permanente de visto e banimento dos EUA. Em caso de dúvida, consulte um advogado de imigração.</span>
+        </div>
+
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Tem doença contagiosa ou transtorno físico/mental que possa representar risco?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="doenca" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="doenca" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já foi preso(a) ou condenado(a) por algum crime?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="crime" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="crime" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já foi condenado(a) por tráfico de drogas ou é usuário(a) de substâncias ilícitas?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="drogas" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="drogas" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já se envolveu com terrorismo, sabotagem, espionagem ou genocídio?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="terrorismo" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="terrorismo" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já participou de perseguições com base em raça, religião, origem nacional ou política?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="perseguicao" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="perseguicao" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já solicitou ou recebeu benefício ou isenção de impostos nos EUA como não-residente?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="isencao" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="isencao" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Pretende trabalhar ou estudar nos EUA nesta viagem?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="trabalhar" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="trabalhar" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já permaneceu nos EUA além do período autorizado?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="overstay" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="overstay" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já renunciou ou foi privado(a) da cidadania americana?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="cid_amer" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="cid_amer" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+        <div class="field field-full" style="margin-bottom:16px">
+          <label>Já votou nos EUA sendo não-cidadão?</label>
+          <div class="radio-group">
+            <label class="radio-btn"><input type="radio" name="voto" value="sim"><div class="radio-dot"></div>Sim</label>
+            <label class="radio-btn"><input type="radio" name="voto" value="nao" checked><div class="radio-dot"></div>Não</label>
+          </div>
+        </div>
+
+        <hr class="divider">
+        <div class="field field-full">
+          <label>Observações adicionais / explicações</label>
+          <textarea placeholder="Use este campo para explicar qualquer resposta 'Sim' acima, se necessário."></textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prev(7)">← Anterior</button>
+        <button class="btn btn-primary" onclick="submitForm()" style="background:var(--gold);color:var(--navy);">
+          ✓ Concluir Questionário
+        </button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-card" id="success">
+      <div class="success-icon">✓</div>
+      <h2>Questionário Concluído!</h2>
+      <p>Suas respostas foram registradas com sucesso.<br>Guarde as informações abaixo e leve este questionário para sua entrevista ou para preencher o formulário oficial online em <strong>ceac.state.gov</strong>.</p>
+      <div class="success-ref" id="refCode"></div>
+      <p style="margin-top:20px;font-size:0.80rem;color:var(--text-muted);">
+        ⚠️ Este formulário é apenas um auxiliar de preparação. O DS-160 oficial deve ser preenchido e assinado eletronicamente em <strong>ceac.state.gov</strong>.
+      </p>
+      <p id="status-envio" style="margin-top:16px;font-size:0.82rem;color:var(--success);font-weight:600;"></p>
+      <button class="btn btn-primary" onclick="window.print()" style="margin-top:16px;">🖨️ Imprimir / Salvar PDF</button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // ══════════════════════════════════════════════════
+  // 🔧 COLE AQUI A URL DO SEU APPS SCRIPT (veja instruções)
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz11kdjTerEPL1NOoR27ty2VpUSEBEQc1grM3zepjN5Z0BkCQ49sdEAqWkx4uLj4-CP4Q/exec';
+  // ══════════════════════════════════════════════════
+
+  const TOTAL = 8;
+  let current = 0;
+
+  function updateProgress() {
+    const pct = ((current) / TOTAL) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.querySelectorAll('.nav-item').forEach((el, i) => {
+      el.classList.remove('active', 'done');
+      if (i === current) el.classList.add('active');
+      else if (i < current) el.classList.add('done');
+    });
+    document.querySelectorAll('.nav-item.done .nav-num').forEach(el => el.textContent = '✓');
+    document.querySelectorAll('.nav-item:not(.done) .nav-num').forEach((el) => {
+      const idx = [...document.querySelectorAll('.nav-item')].indexOf(el.parentElement);
+      el.textContent = idx + 1;
+    });
+  }
+
+  function showSection(n) {
+    document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+    const sec = document.getElementById('sec-' + n);
+    if (sec) { sec.classList.add('active'); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    current = n;
+    updateProgress();
+  }
+
+  function next(n) { if (n < TOTAL - 1) showSection(n + 1); }
+  function prev(n) { if (n > 0) showSection(n - 1); }
+  function goTo(n) { showSection(n); }
+
+  // Coleta todos os campos do formulário
+  function coletarDados() {
+    const get = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? el.value : '';
+    };
+    const radio = (name) => {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '';
+    };
+
+    return {
+      // Metadados
+      data_envio: new Date().toLocaleString('pt-BR'),
+      codigo_ref: 'DS160-' + Math.random().toString(36).substr(2,6).toUpperCase() + '-BR',
+
+      // Seção 1 — Dados Pessoais
+      sobrenome:         get('#sec-0 input:nth-of-type(1)'),
+      nome:              get('#sec-0 input:nth-of-type(2)'),
+      outros_nomes:      radio('outros_nomes'),
+      data_nascimento:   get('#dataNasc'),
+      sexo:              get('#sec-0 select:nth-of-type(1)'),
+      cidade_nascimento: get('#sec-0 input:nth-of-type(3)'),
+      estado_nascimento: get('#sec-0 input:nth-of-type(4)'),
+      pais_nascimento:   get('#sec-0 select:nth-of-type(2)'),
+      nacionalidade:     get('#sec-0 select:nth-of-type(3)'),
+      outra_nacionalidade: radio('outra_nac'),
+      documento_nacional: get('#sec-0 input:nth-of-type(5)'),
+      estado_civil:      get('#sec-0 select:nth-of-type(4)'),
+
+      // Seção 2 — Passaporte
+      tipo_passaporte:   get('#sec-1 select:nth-of-type(1)'),
+      numero_passaporte: get('#sec-1 input:nth-of-type(1)'),
+      pais_emissor:      get('#sec-1 select:nth-of-type(2)'),
+      cidade_emissao:    get('#sec-1 input:nth-of-type(2)'),
+      data_emissao:      get('#sec-1 input[type="date"]:nth-of-type(1)'),
+      data_validade:     get('#sec-1 input[type="date"]:nth-of-type(2)'),
+      passaporte_perdido: radio('pass_perdido'),
+
+      // Seção 3 — Contato
+      endereco:          get('#sec-2 input:nth-of-type(1)'),
+      cidade_residencia: get('#sec-2 input:nth-of-type(2)'),
+      estado_residencia: get('#sec-2 input:nth-of-type(3)'),
+      cep:               get('#sec-2 input:nth-of-type(4)'),
+      pais_residencia:   get('#sec-2 select:nth-of-type(1)'),
+      telefone:          get('#sec-2 input[type="tel"]:nth-of-type(1)'),
+      telefone2:         get('#sec-2 input[type="tel"]:nth-of-type(2)'),
+      telefone_trab:     get('#sec-2 input[type="tel"]:nth-of-type(3)'),
+      email:             get('#sec-2 input[type="email"]'),
+      redes_sociais:     get('#sec-2 input:last-of-type'),
+
+      // Seção 4 — Família
+      nome_pai:          get('#sec-3 input:nth-of-type(1)'),
+      sobrenome_pai:     get('#sec-3 input:nth-of-type(2)'),
+      pai_nos_eua:       radio('pai_eua'),
+      nome_mae:          get('#sec-3 input:nth-of-type(5)'),
+      sobrenome_mae:     get('#sec-3 input:nth-of-type(6)'),
+      mae_nos_eua:       radio('mae_eua'),
+      nome_conjuge:      get('#sec-3 input:nth-of-type(9)'),
+      sobrenome_conjuge: get('#sec-3 input:nth-of-type(10)'),
+      parentes_eua:      radio('parentes_eua'),
+      parentes_eua_info: get('#sec-3 input:last-of-type'),
+
+      // Seção 5 — Viagem
+      proposito:         get('#sec-4 select:nth-of-type(1)'),
+      motivo_detalhado:  get('#sec-4 textarea'),
+      data_chegada:      get('#sec-4 input[type="date"]'),
+      permanencia:       get('#sec-4 input[type="text"]:nth-of-type(1)'),
+      hospedagem_eua:    get('#sec-4 input[type="text"]:nth-of-type(2)'),
+      pagador:           radio('pagador'),
+      viajou_antes:      radio('viajou'),
+      ultima_visita:     get('#sec-4 input[type="date"]:nth-of-type(2)'),
+      duracao_ultima:    get('#sec-4 input[type="text"]:nth-of-type(3)'),
+      visto_negado:      radio('negado'),
+      deportado:         radio('deportado'),
+      acompanhado:       radio('acompanhado'),
+      acompanhantes:     get('#sec-4 input:last-of-type'),
+
+      // Seção 6 — Contato EUA
+      contato_eua_nome:     get('#sec-5 input:nth-of-type(1)'),
+      contato_eua_relacao:  get('#sec-5 select:nth-of-type(1)'),
+      contato_eua_endereco: get('#sec-5 input:nth-of-type(2)'),
+      contato_eua_tel:      get('#sec-5 input[type="tel"]'),
+      contato_eua_email:    get('#sec-5 input[type="email"]'),
+
+      // Seção 7 — Trabalho
+      situacao_emprego:  get('#sec-6 select:nth-of-type(1)'),
+      empregador:        get('#sec-6 input:nth-of-type(1)'),
+      cargo:             get('#sec-6 input:nth-of-type(2)'),
+      tel_empregador:    get('#sec-6 input[type="tel"]'),
+      data_inicio_emp:   get('#sec-6 input[type="date"]'),
+      end_empregador:    get('#sec-6 input:nth-of-type(4)'),
+      descricao_funcao:  get('#sec-6 textarea:nth-of-type(1)'),
+      emp_anterior:      radio('emp_anterior'),
+      emp_anterior_info: get('#sec-6 textarea:nth-of-type(2)'),
+      escolaridade:      get('#sec-6 select:nth-of-type(2)'),
+      instituicao:       get('#sec-6 input:nth-of-type(5)'),
+      curso:             get('#sec-6 input:nth-of-type(6)'),
+      ano_conclusao:     get('#sec-6 input[type="number"]'),
+      idiomas:           get('#sec-6 input:last-of-type'),
+
+      // Seção 8 — Segurança
+      doenca:       radio('doenca'),
+      crime:        radio('crime'),
+      drogas:       radio('drogas'),
+      terrorismo:   radio('terrorismo'),
+      perseguicao:  radio('perseguicao'),
+      isencao:      radio('isencao'),
+      trabalhar:    radio('trabalhar'),
+      overstay:     radio('overstay'),
+      cid_americana: radio('cid_amer'),
+      voto_eua:     radio('voto'),
+      observacoes:  get('#sec-7 textarea'),
+    };
+  }
+
+  async function submitForm() {
+    const btnFinal = document.querySelector('#sec-7 .btn-primary');
+    btnFinal.disabled = true;
+    btnFinal.textContent = '⏳ Enviando...';
+
+    const dados = coletarDados();
+
+    // Exibe tela de sucesso imediatamente
+    document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+    const s = document.getElementById('success');
+    s.classList.add('show');
+    s.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('refCode').textContent = dados.codigo_ref;
+    document.getElementById('progressBar').style.width = '100%';
+    document.querySelectorAll('.nav-item').forEach(el => { el.classList.remove('active'); el.classList.add('done'); });
+    document.querySelectorAll('.nav-item .nav-num').forEach(el => el.textContent = '✓');
+
+    // Envia para o Google Sheets via Apps Script
+    if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== 'SUA_URL_AQUI') {
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dados)
+        });
+        document.getElementById('status-envio').textContent = '✅ Dados salvos na planilha com sucesso!';
+      } catch (e) {
+        document.getElementById('status-envio').textContent = '⚠️ Não foi possível salvar na planilha. Anote o código de referência.';
+      }
+    } else {
+      document.getElementById('status-envio').textContent = '⚠️ Configure a URL do Apps Script no HTML para salvar os dados.';
+    }
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
